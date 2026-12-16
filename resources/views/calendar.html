@@ -8,7 +8,7 @@
 {{- $calendarWidth := "w-[19rem] max-w-full"}}{{if gt $months 1}}{{$calendarWidth = "w-full max-w-full sm:w-[min(38rem,100%)]"}}{{end}}
 {{- $options := dict "captionLayout" $captionLayout "showOutsideDays" $showOutsideDays "fixedWeeks" $fixedWeeks "showWeekNumber" (aprilGet $ "ShowWeekNumber" false) "weekStartsOn" $weekStartsOn "numberOfMonths" $months "pagedNavigation" (aprilGet $ "PagedNavigation" false) "hideNavigation" (aprilGet $ "HideNavigation" false) "fromYear" $.FromYear "toYear" $.ToYear "fromMonth" (or $.FromMonth $.StartMonth) "toMonth" (or $.ToMonth $.EndMonth) "defaultMonth" $.DefaultMonth -}}
 <div data-slot="calendar" data-calendar-months="{{$months}}" role="grid" aria-label="Calendar" tabindex="{{or (aprilGet $.Attrs "tabindex") 0}}"
-    x-data="calendar({{aprilJSON $.Selected}}, {{aprilJSON $mode}}, {{aprilJSON $.Disabled}}, {{aprilJSON $.Min}}, {{aprilJSON $.Max}}, {{aprilJSON (aprilGet $ "Required" false)}}, {{aprilJSON $options}})"
+    x-data="calendar({{aprilJSON (aprilGet $ "Selected" "")}}, {{aprilJSON $mode}}, {{aprilJSON $.Disabled}}, {{aprilJSON $.Min}}, {{aprilJSON $.Max}}, {{aprilJSON (aprilGet $ "Required" false)}}, {{aprilJSON $options}})"
     x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "tabindex") (dict "class" (list "p-4 antialiased bg-background border-input border rounded-lg shadow" $calendarWidth "min-w-0 min-h-[19rem] overflow-hidden"))}} x-modelable="value">
     <div data-slot="calendar-caption" class="flex min-w-0 items-center justify-between gap-1 mb-3 max-[360px]:grid max-[360px]:grid-cols-[auto_minmax(0,1fr)_auto] max-[360px]:gap-2">
         <button x-bind="previousMonthTrigger" x-show="!hideNavigation" type="button" aria-label="Previous month"

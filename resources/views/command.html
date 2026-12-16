@@ -1,5 +1,5 @@
 {{- $list := or $.List $.Slot}}
-<div data-slot="command" x-data='command({{aprilJSON $.Value}})' x-bind="root" cmd-root {{aprilAttrs $.Attrs (dict "class" "flex flex-col overflow-hidden rounded-md bg-popover text-popover-foreground")}} x-modelable="value">
+<div data-slot="command" x-data='command({{aprilJSON (aprilGet $ "Value" "")}})' x-bind="root" cmd-root {{aprilAttrs $.Attrs (dict "class" "flex flex-col overflow-hidden rounded-md bg-popover text-popover-foreground")}} x-modelable="value">
     <div data-slot="command-input-wrapper" cmd-input-wrapper class="flex items-center border-b px-3">
         {{if $.Icon}}
         {{$.Icon}}

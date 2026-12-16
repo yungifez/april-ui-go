@@ -2,7 +2,7 @@
 {{- $level := aprilGet $ "Level" 2}}
 {{- $timeout := aprilGet $ "Timeout" "5000"}}
 {{- $variantClass := "bg-background text-foreground fill-foreground"}}{{if eq (print (aprilGet $.Attrs "variant")) "destructive"}}{{$variantClass = "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive fill-destructive"}}{{end -}}
-<div data-slot="alert" role="alert" data-state="open" x-data='alert({{aprilJSON $.DismissOnTimeout}},{{aprilInt $timeout}},{{aprilJSON $.StartTimeoutOnIntersect}})' x-bind="root"
+<div data-slot="alert" role="alert" data-state="open" x-data='alert({{aprilJSON (aprilGet $ "DismissOnTimeout" false)}},{{aprilInt $timeout}},{{aprilJSON (aprilGet $ "StartTimeoutOnIntersect" false)}})' x-bind="root"
     {{aprilAttrs $.Attrs (dict "class" (list "relative w-full rounded-lg border p-4 flex gap-x-3" $variantClass))}}
     >
     {{if $.Icon}}

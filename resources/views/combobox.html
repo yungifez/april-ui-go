@@ -1,6 +1,6 @@
 {{- $placeholder := aprilGet $ "Placeholder" "Select an option..."}}
 <div data-slot="combobox" data-state="closed"
-    x-data="combobox({{aprilJSON $.Value}}, {{aprilJSON $.Disabled}})" x-bind="root" x-modelable="value"
+    x-data="combobox({{aprilJSON (aprilGet $ "Value" "")}}, {{aprilJSON (aprilGet $ "Disabled" false)}})" x-bind="root" x-modelable="value"
     {{aprilAttrs (aprilExcept $.Attrs "x-teleport") (dict "class" "relative w-full")}}>
     {{if $.Name}}
     <input type="hidden" name="{{$.Name}}" x-model="value">

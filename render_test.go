@@ -182,3 +182,15 @@ func TestAccordionRendersAnyNumberOfItems(t *testing.T) {
 		}
 	}
 }
+
+func TestOmittedAlpineValuesUseComponentDefaults(t *testing.T) {
+	client := newApp(t, nil)
+	command := render(t, client, "april::command", map[string]any{})
+	if strings.Contains(command, "command(null)") {
+		t.Errorf("command passed null to Alpine:\n%s", command)
+	}
+	chart := render(t, client, "april::chart", map[string]any{})
+	if strings.Contains(chart, "null") {
+		t.Errorf("chart passed null to Alpine:\n%s", chart)
+	}
+}

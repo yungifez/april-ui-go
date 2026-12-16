@@ -3,7 +3,7 @@
 {{- $height := aprilGet $ "Height" 240}}
 {{- $showLegend := aprilGet $ "ShowLegend" true}}
 <div data-slot="chart" role="region" aria-label="{{$label}}"
-    x-data='chart({{aprilJSON $.Data}}, {{aprilJSON $.Config}}, {{aprilJSON $type}}, {{aprilJSON $.XKey}}, {{aprilJSON $height}})' x-bind="root"
+    x-data='chart({{aprilJSON (aprilGet $ "Data" (list))}}, {{aprilJSON (aprilGet $ "Config" (list))}}, {{aprilJSON $type}}, {{aprilJSON (aprilGet $ "XKey" "")}}, {{aprilJSON $height}})' x-bind="root"
     {{aprilAttrs $.Attrs (dict "class" "rounded-lg border bg-card p-6 text-card-foreground")}}>
     {{if $.Header}}
         <div data-slot="chart-header" class="mb-6 flex flex-col gap-1">

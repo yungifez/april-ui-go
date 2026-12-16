@@ -1,7 +1,7 @@
 {{- $content := or $.Content $.Slot}}
 {{- $delayDuration := aprilGet $ "DelayDuration" 50}}
 {{- $skipDelayDuration := aprilGet $ "SkipDelayDuration" 100}}
-<div data-slot="tooltip" x-data="tooltip({{aprilInt $delayDuration}}, {{aprilInt $skipDelayDuration}}, {{aprilJSON $.DefaultOpen}}, {{aprilJSON $.Disabled}})" x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "x-teleport") (dict "class" "w-fit")}}>
+<div data-slot="tooltip" x-data="tooltip({{aprilInt $delayDuration}}, {{aprilInt $skipDelayDuration}}, {{aprilJSON (aprilGet $ "DefaultOpen" false)}}, {{aprilJSON (aprilGet $ "Disabled" false)}})" x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "x-teleport") (dict "class" "w-fit")}}>
     {{if $.Trigger}}
     <div data-slot="tooltip-trigger" data-state="{{if $.DefaultOpen}}open{{else}}closed{{end}}" x-bind="trigger" x-ref="trigger" {{aprilAttrs $.TriggerAttrs (dict "class" "w-fit inline-block")}}>
         {{$.Trigger}}

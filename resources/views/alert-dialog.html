@@ -1,6 +1,6 @@
 {{- $content := or $.Content $.Slot}}
 <div data-slot="alert-dialog" data-state="closed"
-    x-data="alertDialog(false, {{aprilJSON $.Dismissable}})" x-modelable="open" x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "x-teleport")}}>
+    x-data="alertDialog(false, {{aprilJSON (aprilGet $ "Dismissable" false)}})" x-modelable="open" x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "x-teleport")}}>
     {{if $.Trigger}}
     <div data-slot="alert-dialog-trigger" x-bind="trigger" {{aprilAttrs $.TriggerAttrs}}>
         {{$.Trigger}}

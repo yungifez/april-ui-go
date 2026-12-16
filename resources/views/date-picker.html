@@ -3,7 +3,7 @@
 {{- $fromName := $.FromName}}{{if and (not $fromName) $.Name}}{{$fromName = print $.Name "[from]"}}{{end}}
 {{- $toName := $.ToName}}{{if and (not $toName) $.Name}}{{$toName = print $.Name "[to]"}}{{end -}}
 <div data-slot="date-picker" data-state="{{if $.Open}}open{{else}}closed{{end}}" x-ref="datePickerInput" x-modelable="value"
-    x-data='datePicker({{aprilJSON $.Open}}, {{aprilJSON $.Value}}, {{aprilJSON $mode}}, {{aprilJSON $format}})' x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "x-teleport") (dict "class" "relative")}}>
+    x-data='datePicker({{aprilJSON (aprilGet $ "Open" false)}}, {{aprilJSON $.Value}}, {{aprilJSON $mode}}, {{aprilJSON $format}})' x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "x-teleport") (dict "class" "relative")}}>
     <button class="inline-flex items-center justify-start min-h-10 w-full h-fit text-left flex-wrap rounded-md border border-input bg-background px-3 py-2 text-sm font-normal hover:bg-accent" type="button"
         x-bind="trigger" variant="outline">
         <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
