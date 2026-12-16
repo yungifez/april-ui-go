@@ -1,0 +1,4 @@
+{{- $ratio := aprilGet $ "Ratio" 1}}
+<div data-slot="aspect-ratio" style="aspect-ratio: {{$ratio}};" {{aprilAttrs $.Attrs}}>
+    {{$.Slot}}
+</div>

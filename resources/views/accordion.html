@@ -1,0 +1,5 @@
+{{- $type := aprilGet $ "Type" "multiple"}}
+<div data-slot="accordion" x-data="accordion({{aprilJSON $type}}, {{aprilBool $.Collapsible}}, {{aprilBool $.Disabled}})"
+    {{aprilAttrs $.Attrs (dict "class" "w-full")}}>
+    {{$.Slot}}
+</div>

@@ -1,0 +1,131 @@
+{{- $perPage := aprilGet $ "PerPage" 10}}
+{{- $perPageOptions := aprilGet $ "PerPageOptions" (list 10 20 50)}}
+{{- $rowKey := aprilGet $ "RowKey" "id"}}
+{{- $caption := $.Caption}}
+{{- $hasPagination := ne $.Pagination nil}}
+{{- $options := dict "searchable" (aprilGet $ "Searchable" false) "selectable" (aprilGet $ "Selectable" false) "paginated" (or $.Paginated $hasPagination) "perPage" $perPage "perPageOptions" $perPageOptions "rowKey" $rowKey "pagination" $.Pagination "id" (or (aprilGet $.Attrs "id") "")}}
+{{- if $.Columns}}
+    <div data-slot="data-table"
+        x-data="dataTable({{aprilJSON (or $.Data (list))}}, {{aprilJSON (or $.Columns (list))}}, {{aprilJSON $options}})"
+        x-bind="root"
+        {{aprilAttrs $.Attrs (dict "class" "w-full")}}>
+        {{if $.Searchable}}
+            <div data-slot="data-table-toolbar" class="mb-4 flex items-center justify-between gap-3">
+                <input type="search" x-model.debounce.250ms="search" placeholder="Search rows..." aria-label="Search rows"
+                    class="flex h-9 w-full max-w-sm rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                {{if $.Toolbar}}
+                    {{$.Toolbar}}
+                {{end}}
+            </div>
+        {{end}}
+
+        <div class="relative w-full overflow-auto rounded-md border">
+            <table class="w-full caption-bottom text-sm">
+                {{if $caption}}
+                    <caption data-slot="data-table-caption" class="mt-4 text-sm text-muted-foreground">{{$caption}}</caption>
+                {{end}}
+                <thead data-slot="data-table-header" class="border-b bg-muted/50">
+                    <tr>
+                        {{if $.Selectable}}
+                            <th scope="col" class="h-10 w-12 px-4 text-left align-middle">
+                                <input type="checkbox" :checked="allVisibleSelected" @change="toggleVisibleRows()" aria-label="Select visible rows"
+                                    class="size-4 rounded-sm border-input accent-primary">
+                            </th>
+                        {{end}}
+                        {{range $column := $.Columns}}{{$key := aprilGet $column "key"}}{{$align := aprilGet $column "align" ""}}
+
+                            <th scope="col" :aria-sort="sortState({{aprilJSON $key}})" class="{{aprilClass "h-10 px-4 text-left align-middle font-medium text-muted-foreground" (and (eq $align "right") "text-right") (and (eq $align "center") "text-center")}}">
+                                {{if aprilGet $column "sortable" false}}
+                                    <button type="button" @click="toggleSort({{aprilJSON $key}})"
+                                        class="-ml-2 inline-flex h-8 items-center gap-1 rounded-md px-2 hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                        <span>{{or (aprilGet $column "label") $key}}</span><span aria-hidden="true" class="text-muted-foreground" x-text="sortIndicator({{aprilJSON $key}})"></span>
+                                    </button>
+                                {{else}}
+                                    {{or (aprilGet $column "label") $key}}
+                                {{end}}
+                            </th>
+                        {{end}}
+                        {{if $.Actions}}
+                            <th scope="col" class="h-10 px-4 text-right align-middle font-medium text-muted-foreground"><span class="sr-only">Actions</span></th>
+                        {{end}}
+                    </tr>
+                </thead>
+                <tbody data-slot="data-table-body" class="divide-y">
+                    <template x-for="row in visibleRows" :key="rowDomKey(row)">
+                        <tr data-slot="data-table-row" :data-state="isSelected(row) ? 'selected' : null"
+                            :class="{ 'bg-muted/50': isSelected(row) }" class="border-b transition-colors hover:bg-muted/50 last:border-0">
+                            {{if $.Selectable}}
+                                <td data-slot="data-table-cell" class="w-12 p-4 align-middle">
+                                    <input type="checkbox" :checked="isSelected(row)" @change="toggleRow(row)" :aria-label="`Select ${rowDomKey(row)}`"
+                                        class="size-4 rounded-sm border-input accent-primary">
+                                </td>
+                            {{end}}
+                            {{range $column := $.Columns}}{{$key := aprilGet $column "key"}}{{$align := aprilGet $column "align" ""}}
+
+                                <td data-slot="data-table-cell" class="{{aprilClass "p-4 align-middle" (and (eq $align "right") "text-right") (and (eq $align "center") "text-center")}}">
+                                    {{with aprilGet $.CellSlots $key}}
+                                        {{.}}
+                                    {{else}}
+                                        <span x-text="display(row, {{aprilJSON $key}})"></span>
+                                    {{end}}
+                                </td>
+                            {{end}}
+                            {{if $.Actions}}
+                                <td data-slot="data-table-cell" class="p-4 text-right align-middle">{{$.Actions}}</td>
+                            {{end}}
+                        </tr>
+                    </template>
+                    <tr x-show="visibleRows.length === 0">
+                        <td :colspan="columns.length + (selectable ? 1 : 0) + {{if $.Actions}}1{{else}}0{{end}}" class="h-24 p-4 text-center text-muted-foreground">
+                            {{if $.Empty}}
+                                {{$.Empty}}
+                            {{else}}
+                                No results found.
+                            {{end}}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        {{if or $.Paginated $hasPagination}}
+            <div data-slot="data-table-pagination" class="mt-4 flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                <p><span x-text="pageStart"></span>–<span x-text="pageEnd"></span> of <span x-text="totalRows"></span> rows</p>
+                <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+                    <label class="flex items-center justify-between gap-2 sm:justify-start">Rows per page
+                        <select @change="setPerPage($event.target.value)" :value="perPage" class="h-8 min-w-0 rounded-md border border-input bg-background px-2 text-foreground">
+                            <template x-for="option in perPageOptions" :key="option"><option :value="option" x-text="option"></option></template>
+                        </select>
+                    </label>
+                    <div class="flex items-center justify-between gap-2 sm:justify-start">
+                        <button type="button" @click="setPage(page - 1)" :disabled="page <= 1" aria-label="Previous page"
+                            class="inline-flex h-8 shrink-0 items-center rounded-md border border-input bg-background px-3 text-foreground disabled:pointer-events-none disabled:opacity-50 hover:bg-accent">Previous</button>
+                        <span class="tabular-nums"><span x-text="Math.min(page, totalPages)"></span> / <span x-text="totalPages"></span></span>
+                        <button type="button" @click="setPage(page + 1)" :disabled="page >= totalPages" aria-label="Next page"
+                            class="inline-flex h-8 shrink-0 items-center rounded-md border border-input bg-background px-3 text-foreground disabled:pointer-events-none disabled:opacity-50 hover:bg-accent">Next</button>
+                    </div>
+                </div>
+            </div>
+        {{end}}
+    </div>
+{{else}}
+    <div data-slot="data-table" {{aprilAttrs $.Attrs (dict "class" "w-full")}}>
+        <div class="relative w-full overflow-auto rounded-md border">
+            <table class="w-full caption-bottom text-sm">
+                {{if $caption}}
+                    <caption data-slot="data-table-caption" class="mt-4 text-sm text-muted-foreground">{{$caption}}</caption>
+                {{end}}
+                {{if $.Header}}
+                    <thead data-slot="data-table-header" class="border-b bg-muted/50">
+                        {{$.Header}}
+                    </thead>
+                {{end}}
+                {{with or $.Body $.Slot}}
+                    <tbody data-slot="data-table-body" class="divide-y">
+                        {{.}}
+                    </tbody>
+                {{end}}
+            </table>
+        </div>
+    </div>
+{{end}}

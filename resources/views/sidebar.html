@@ -1,0 +1,62 @@
+{{- $side := aprilGet $ "Side" "left"}}
+{{- $variant := aprilGet $ "Variant" "sidebar"}}
+{{- $collapsible := aprilGet $ "Collapsible" "offcanvas"}}
+{{- $defaultOpen := aprilGet $ "DefaultOpen" true}}
+{{- $inset := or (eq $variant "floating") (eq $variant "inset")}}
+{{- $gapClass := "group-data-[collapsible=icon]:w-[var(--sidebar-width-icon)]"}}{{if $inset}}{{$gapClass = "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem)]"}}{{end}}
+{{- $containerSide := "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"}}{{if eq $side "right"}}{{$containerSide = "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]"}}{{end}}
+{{- $containerVariant := "group-data-[collapsible=icon]:w-[var(--sidebar-width-icon)] group-data-[side=left]:border-r group-data-[side=right]:border-l"}}{{if $inset}}{{$containerVariant = "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem+2px)]"}}{{end}}
+{{- $mobileClass := "left-0 border-r"}}{{if eq $side "right"}}{{$mobileClass = "right-0 border-l"}}{{end}}
+{{- $offscreen := "-translate-x-full"}}{{if eq $side "right"}}{{$offscreen = "translate-x-full"}}{{end}}
+{{- $persist := aprilGet $.Attrs "x-persist"}}
+{{- $attrs := aprilExcept $.Attrs "x-persist"}}
+{{- $sections := render "april::sidebar.sections" $}}
+{{- if eq $collapsible "none"}}
+<div data-slot="sidebar" {{if $persist}} x-persist="{{$persist}}" {{end}} {{aprilAttrs $attrs (dict "class" "flex min-h-0 self-stretch w-[var(--sidebar-width)] flex-col overflow-hidden bg-sidebar text-sidebar-foreground")}}
+    >
+    {{$sections}}
+    {{$.Slot}}
+</div>
+{{else}}
+<div class="group peer hidden text-sidebar-foreground md:block relative min-h-0 self-stretch shrink-0"
+    data-slot="sidebar" data-side="{{$side}}" data-variant="{{$variant}}"
+    data-state="{{if $defaultOpen}}expanded{{else}}collapsed{{end}}" data-collapsible="{{if not $defaultOpen}}{{$collapsible}}{{end}}"
+    :data-state="sidebar.state" :data-collapsible="sidebar.open ? '' : '{{$collapsible}}'" {{if $persist}}
+    x-persist="{{$persist}}-desktop" {{end}}>
+    <div data-slot="sidebar-gap" class="relative h-full w-[var(--sidebar-width)] shrink-0 bg-transparent transition-[width]
+                duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0
+                group-data-[side=right]:rotate-180 {{$gapClass}}"></div>
+
+    <div data-slot="sidebar-container" class="absolute inset-y-0 z-10 hidden h-full w-[var(--sidebar-width)]
+                transition-[left,right,width] duration-200 ease-linear md:flex {{$containerSide}} {{$containerVariant}}">
+        <div data-sidebar="sidebar" data-slot="sidebar-inner" {{aprilAttrs $attrs (dict "class" "flex h-full min-h-0 w-full flex-col overflow-hidden bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-sm")}}
+            >
+            {{$sections}}
+            {{$.Slot}}
+        </div>
+    </div>
+</div>
+
+<div class="md:hidden" x-cloak>
+    <div x-show="sidebar.openMobile" x-transition.opacity x-on:click="sidebar.close()" class="fixed inset-0 z-40 bg-black/80"></div>
+
+    <div x-show="sidebar.openMobile" x-cloak x-on:keydown.esc.window="sidebar.close()" data-sidebar="sidebar" data-slot="sidebar"
+        data-mobile="true" data-side="{{$side}}" x-transition:enter="transition ease-in-out duration-300"
+        x-transition:enter-start="{{$offscreen}}" x-transition:enter-end="translate-x-0"
+        x-transition:leave="transition ease-in-out duration-300" x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="{{$offscreen}}" class="fixed inset-y-0 z-50 flex h-svh
+                w-[var(--sidebar-width-mobile)] flex-col overflow-hidden
+                bg-sidebar p-0 text-sidebar-foreground {{$mobileClass}}">
+        <span class="sr-only">Sidebar</span>
+
+        {{$sections}}
+        {{$.Slot}}
+    </div>
+</div>
+{{end}}
+
+{{- define "april::sidebar.sections"}}
+{{with .Header}}<div data-sidebar="header" data-slot="sidebar-header" {{aprilAttrs $.HeaderAttrs (dict "class" "flex flex-col gap-2 p-2")}}>{{.}}</div>{{end}}
+{{with .Content}}<div data-sidebar="content" data-slot="sidebar-content" {{aprilAttrs $.ContentAttrs (dict "class" "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden")}}>{{.}}</div>{{end}}
+{{with .Footer}}<div data-sidebar="footer" data-slot="sidebar-footer" {{aprilAttrs $.FooterAttrs (dict "class" "flex flex-col gap-2 p-2")}}>{{.}}</div>{{end}}
+{{- end}}

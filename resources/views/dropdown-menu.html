@@ -1,0 +1,21 @@
+{{- $content := or $.Content $.Slot}}
+<div data-slot="dropdown-menu" data-state="closed" x-data="dropdownMenu" x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "x-teleport")}}>
+    {{if $.Trigger}}
+    <div data-slot="dropdown-menu-trigger" {{aprilAttrs $.TriggerAttrs (dict "class" "w-fit inline-block")}} x-bind="trigger" x-ref="trigger"
+        aria-haspopup="menu">
+        {{$.Trigger}}
+    </div>
+    {{end}}
+    {{if aprilHas $.Attrs "x-teleport"}}
+    <template x-teleport="{{aprilGet $.Attrs "x-teleport"}}">
+        {{end}}
+        {{if $content}}
+        <div data-slot="dropdown-menu-content" x-bind="content" x-ref="content" x-cloak role="menu" aria-orientation="vertical" {{aprilAttrs $.ContentAttrs (dict "class" "z-50 min-w-[8rem] rounded-md border bg-popover p-1 text-popover-foreground shadow-lg")}}
+            >
+            {{$content}}
+        </div>
+        {{if aprilHas $.Attrs "x-teleport"}}
+    </template>
+    {{end}}
+    {{end}}
+</div>

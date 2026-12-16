@@ -1,0 +1,16 @@
+{{- $content := or $.Content $.Slot}}
+<div data-slot="context-menu" data-state="closed" x-data="contextMenu" x-bind="root" {{aprilAttrs $.Attrs}}>
+    <div data-slot="context-menu-trigger" x-bind="trigger">
+        {{if $.Trigger}}
+            {{$.Trigger}}
+        {{else}}
+            {{$.Slot}}
+        {{end}}
+    </div>
+    {{if $content}}
+    <div data-slot="context-menu-content" x-bind="content" x-ref="content" role="menu"
+        {{aprilAttrs $.ContentAttrs (dict "class" "fixed z-50 min-w-32 rounded-md border bg-popover p-1 text-popover-foreground shadow-md")}}>
+        {{$content}}
+    </div>
+    {{end}}
+</div>

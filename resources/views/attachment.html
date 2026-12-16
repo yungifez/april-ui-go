@@ -1,0 +1,30 @@
+{{- $content := or $.Content $.Slot}}
+{{- $state := aprilGet $ "State" "done"}}
+{{- $size := aprilGet $ "Size" "default"}}
+{{- $orientation := aprilGet $ "Orientation" "horizontal"}}
+{{- $sizeClass := aprilGet (dict "sm" "min-h-14 gap-2 p-2 text-sm" "xs" "min-h-10 gap-2 p-1.5 text-xs") $size "min-h-20 gap-3 p-3"}}
+{{- $stateClass := "bg-background"}}{{if eq $state "error"}}{{$stateClass = "border-destructive/50 text-destructive"}}{{else if or (eq $state "uploading") (eq $state "processing")}}{{$stateClass = "border-primary/40"}}{{end}}
+{{- $orientationClass := "items-center"}}{{if eq $orientation "vertical"}}{{$orientationClass = "flex-col items-stretch"}}{{end -}}
+<div data-slot="attachment" data-state="{{$state}}" data-orientation="{{$orientation}}"
+    {{aprilAttrs $.Attrs (dict "class" (list "relative flex w-full rounded-lg border" $sizeClass $stateClass $orientationClass))}}>
+    {{if $.Media}}
+    <div data-slot="attachment-media" {{aprilAttrs $.MediaAttrs (dict "class" "flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted [&>svg]:size-5")}}>
+        {{$.Media}}
+    </div>
+    {{end}}
+    {{if $content}}
+    <div data-slot="attachment-content" {{aprilAttrs $.ContentAttrs (dict "class" "min-w-0 flex-1")}}>
+        {{$content}}
+    </div>
+    {{end}}
+    {{if $.Actions}}
+    <div data-slot="attachment-actions" {{aprilAttrs $.ActionsAttrs (dict "class" "flex shrink-0 items-center gap-1")}}>
+        {{$.Actions}}
+    </div>
+    {{end}}
+    {{if $.Trigger}}
+    <div data-slot="attachment-trigger" {{aprilAttrs $.TriggerAttrs (dict "class" "absolute inset-0 z-0")}}>
+        {{$.Trigger}}
+    </div>
+    {{end}}
+</div>

@@ -1,0 +1,8 @@
+{{- $type := or (aprilGet $.Attrs "type") "text"}}
+{{- $inline := or (aprilGet $.Attrs "inline") (eq (print $type) "checkbox") (eq (print $type) "radio") (eq (print $type) "range")}}
+{{- $name := aprilGet $ "Name" ""}}
+{{- $message := or $.Error $.Message -}}
+<div data-slot="input-group" class="flex gap-2 {{if $inline}}w-fit flex-row flex-wrap items-center{{else}}w-full flex-col{{end}}">
+{{if $.Label}}<label for="{{or (aprilGet $.Attrs "id") $name}}" {{aprilAttrs $.LabelAttrs (dict "class" "text-sm font-medium leading-none")}}>{{$.Label}}</label>{{end}}
+{{template "april::input" (dict "Type" $type "Attrs" (aprilMerge (aprilExcept $.Attrs "inline" "value" "type") (dict "id" $name "name" $name "value" (aprilGet $ "Value" "") "aria-invalid" (and $message "true") "class" (and $message "border-destructive"))))}}
+{{if $message}}<p data-slot="input-error" class="order-3 basis-full text-sm text-destructive">{{$message}}</p>{{end}}</div>

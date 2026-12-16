@@ -1,0 +1,25 @@
+{{- $content := or $.Content $.Slot}}
+<div data-slot="accordion-item" data-state="closed" x-data="accordionItem()" x-bind="root" {{aprilAttrs $.Attrs (dict "class" "w-full border-b")}}>
+    {{if $.Trigger}}
+    <h3>
+        <button type="button" data-slot="accordion-trigger" data-state="closed" {{aprilAttrs $.TriggerAttrs (dict "class" "flex flex-1 text-left items-center justify-between px-2 py-4 font-medium transition-all hover:underline w-full")}}
+            x-bind="trigger">
+            {{$.Trigger}}
+            <span {{if $.Icon}} {{aprilAttrs $.IconAttrs}} {{end}}>
+                {{if $.Icon}}
+                {{$.Icon}}
+                {{else}}
+                {{template "april::angle-down" (dict "Attrs" (dict "class" " transition-transform duration-200 fill-foreground" "x-bind" "icon"))}}
+                {{end}}
+            </span>
+        </button>
+        {{end}}
+    </h3>
+    {{if $content}}
+    <div data-slot="accordion-content" data-state="closed" x-bind="content" class="overflow-hidden text-sm" role="region" x-cloak>
+        <div {{aprilAttrs $.ContentAttrs (dict "class" "pb-4 pt-0 px-2")}}>
+            {{$content}}
+        </div>
+    </div>
+    {{end}}
+</div>

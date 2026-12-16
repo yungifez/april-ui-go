@@ -1,0 +1,25 @@
+{{- $position := aprilGet $ "Position" "top"}}
+{{- $displayAfter := aprilGet $ "DisplayAfter" 500}}
+{{- $positionClass := or $.PositionClass (aprilGet (dict "top" "fixed top-0 left-0 border-b" "bottom" "fixed bottom-0 left-0 border-t" "none" "relative") $position "fixed top-0 left-0 border-b")}}
+{{- $offset := ""}}{{if eq $position "top"}}{{$offset = "-translate-y-10"}}{{else if eq $position "bottom"}}{{$offset = "translate-y-10"}}{{end}}
+{{- $settled := ""}}{{if ne $position "none"}}{{$settled = "translate-y-0"}}{{end -}}
+<div data-slot="banner" data-state="closed" x-data="banner({{aprilInt $displayAfter}},{{aprilJSON (print (aprilGet $ "TransitionEnterStart" "") $offset)}},{{aprilJSON (print (aprilGet $ "TransitionEnterEnd" "") $settled)}},{{aprilJSON (print (aprilGet $ "TransitionLeaveStart" "") $settled)}},{{aprilJSON (print (aprilGet $ "TransitionLeaveEnd" "") $offset)}})"
+    x-bind="root" {{aprilAttrs $.Attrs (dict "class" (list $positionClass "bg-background p-3 flex items-center z-20 w-full h-auto duration-300 ease-out shadow-sm"))}}
+    >
+    {{if $.Slot}}
+    <div {{aprilAttrs $.BodyAttrs (dict "class" "w-full h-full min-h-full px-3 mx-auto max-w-7xl")}}>
+        {{$.Slot}}
+    </div>
+    {{end}}
+    {{if aprilHas $.Attrs "dismissable"}}
+    <div x-bind="dismissTrigger" {{if $.DismissTrigger}} {{aprilAttrs $.DismissTriggerAttrs}} {{end}}>
+        {{if $.DismissTrigger}}
+        {{$.DismissTrigger}}
+        {{else}}
+        <button type="button" class="inline-flex size-10 items-center justify-center rounded-md hover:bg-accent">
+            {{template "april::x" (dict "Attrs" (dict "class" "fill-foreground"))}}
+        </button>
+        {{end}}
+    </div>
+    {{end}}
+</div>

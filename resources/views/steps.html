@@ -1,0 +1,21 @@
+{{- $orientation := aprilGet $ "Orientation" "horizontal"}}
+{{- $horizontal := eq $orientation "horizontal"}}
+{{- $prefix := or (aprilGet $.Attrs "id") aprilUid}}
+{{- $steps := aprilSteps $.Items (aprilGet $ "Current" 1) -}}
+<nav data-slot="steps" data-orientation="{{$orientation}}" aria-label="Progress" {{aprilAttrs $.Attrs (dict "class" "w-full")}}>
+<ol class="flex w-full {{if eq $orientation "vertical"}}mx-auto max-w-md flex-col gap-8{{else}}flex-col gap-8 sm:flex-row sm:items-start sm:gap-0{{end}}">
+{{- range $steps}}
+{{- $titleID := print $prefix "-title-" .Index}}{{$descriptionID := print $prefix "-description-" .Index}}
+<li data-slot="step" data-state="{{.State}}" data-step="{{.Step}}" aria-posinset="{{.Index}}" aria-setsize="{{len $steps}}" class="group relative flex min-w-0 items-start gap-4 {{if $horizontal}}sm:flex-1 sm:flex-col sm:items-center sm:gap-0{{end}}">
+{{if not .Last}}<span data-slot="step-separator" aria-hidden="true" class="absolute z-0 bg-border group-data-[state=completed]:bg-primary {{if eq $orientation "vertical"}}bottom-0 left-4 top-9 h-[calc(100%+2rem)] w-0.5{{else}}left-[calc(50%+1.125rem)] right-[calc(-50%+1.125rem)] top-4 hidden h-0.5 sm:block{{end}}"></span>{{end}}
+{{- $inner := render "april::steps.trigger" (dict "Step" . "Horizontal" $horizontal "TitleID" $titleID "DescriptionID" $descriptionID)}}
+{{if .Linked}}<a href="{{.Href}}" data-slot="step-trigger" aria-labelledby="{{$titleID}}" {{if aprilFilled .Description}}aria-describedby="{{$descriptionID}}"{{end}} class="group/trigger relative z-10 flex shrink-0 items-center gap-3 {{if $horizontal}}sm:flex-col{{end}}">{{$inner}}</a>
+{{- else}}<button type="button" disabled{{if eq .State "active"}} aria-current="step"{{end}} data-slot="step-trigger" aria-labelledby="{{$titleID}}" {{if aprilFilled .Description}}aria-describedby="{{$descriptionID}}"{{end}} class="group/trigger relative z-10 flex shrink-0 items-center gap-3 {{if $horizontal}}sm:flex-col{{end}}">{{$inner}}</button>{{end}}</li>
+{{- end}}
+</ol></nav>
+{{- define "april::steps.trigger"}}{{with .Step}}
+<span data-slot="step-indicator" class="flex size-9 shrink-0 items-center justify-center rounded-full border text-sm font-medium transition-colors {{if eq .State "inactive"}}border-muted-foreground/25 bg-background text-muted-foreground{{else}}border-primary bg-primary text-primary-foreground{{end}} {{if eq .State "active"}}ring-4 ring-primary/15{{end}}">
+{{if eq .State "completed"}}<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span class="sr-only">Completed</span>{{else if eq .State "active"}}<span class="size-2 rounded-full bg-current" aria-hidden="true"></span><span class="sr-only">Current step</span>{{else}}{{.Index}}{{end}}</span>
+<span class="min-w-0 text-left {{if $.Horizontal}}sm:text-center{{else}}flex flex-col gap-1{{end}}"><span id="{{$.TitleID}}" data-slot="step-title" class="block truncate text-sm font-medium {{if eq .State "inactive"}}text-muted-foreground{{else}}text-foreground{{end}}">{{.Label}}</span>
+{{if aprilFilled .Description}}<span id="{{$.DescriptionID}}" data-slot="step-description" class="text-xs text-muted-foreground {{if $.Horizontal}}hidden sm:block{{end}}">{{.Description}}</span>{{end}}</span>
+{{- end}}{{end}}

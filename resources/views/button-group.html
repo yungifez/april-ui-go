@@ -1,0 +1,11 @@
+{{- $orientation := aprilGet $ "Orientation" "horizontal"}}
+{{- $orientationClass := "flex-row [&>*:not(:first-child)]:-ml-px"}}
+{{- $radiusClass := "[&>button]:first:rounded-l-md [&>button]:last:rounded-r-md"}}
+{{- if eq $orientation "vertical"}}
+{{- $orientationClass = "flex-col [&>*:not(:first-child)]:-mt-px"}}
+{{- $radiusClass = "[&>button]:first:rounded-t-md [&>button]:last:rounded-b-md"}}
+{{- end}}
+<div data-slot="button-group" role="group" data-orientation="{{$orientation}}"
+    {{aprilAttrs $.Attrs (dict "class" (list "inline-flex" $orientationClass $radiusClass "[&>button]:relative [&>button]:z-0 [&>button]:rounded-none [&>button]:hover:z-10 focus-within:[&>button]:z-10"))}}>
+    {{$.Slot}}
+</div>

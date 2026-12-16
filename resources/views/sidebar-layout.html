@@ -1,0 +1,5 @@
+{{- $defaultOpen := aprilGet $ "DefaultOpen" true}}
+{{- $style := ""}}
+{{- if $.Width}}{{$style = print "--sidebar-width:" $.Width ";"}}{{end}}
+{{- if $.WidthIcon}}{{$style = print $style "--sidebar-width-icon:" $.WidthIcon ";"}}{{end -}}
+<div data-slot="sidebar-wrapper" x-data="sidebar({{aprilJSON $defaultOpen}})" x-modelable="sidebar.open" x-bind="sidebar.root" {{aprilAttrs $.Attrs (dict "class" "group/sidebar-wrapper flex h-full min-h-svh w-full has-data-[variant=inset]:bg-sidebar" "style" $style)}}>{{$.Slot}}</div>

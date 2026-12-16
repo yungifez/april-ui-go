@@ -1,0 +1,31 @@
+{{- $orientation := aprilGet $ "Orientation" "horizontal"}}
+{{- $looping := aprilGet $ "Looping" true}}
+{{- $label := aprilGet $ "Label" "Carousel"}}
+<div data-slot="carousel" role="region" aria-roledescription="carousel" aria-label="{{$label}}" tabindex="0"
+    x-data="carousel({{aprilJSON $orientation}}, {{aprilBool $looping}})" x-bind="root" {{aprilAttrs $.Attrs (dict "class" "relative")}}>
+    <div data-slot="carousel-viewport" x-bind="viewport" class="h-full overflow-hidden">
+        <div data-slot="carousel-track" x-bind="track" class="flex transition-transform duration-300 ease-in-out {{if eq $orientation "vertical"}}flex-col{{end}}">
+            {{$.Slot}}
+        </div>
+    </div>
+
+    {{if $.Previous}}
+        <div data-slot="carousel-previous" x-bind="previous">
+            {{$.Previous}}
+        </div>
+    {{else}}
+        <button type="button" data-slot="carousel-previous" x-bind="previous" class="absolute left-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border bg-background text-sm shadow-sm transition-colors hover:bg-accent disabled:pointer-events-none disabled:opacity-50" aria-label="Previous slide">
+            <span aria-hidden="true">←</span>
+        </button>
+    {{end}}
+
+    {{if $.Next}}
+        <div data-slot="carousel-next" x-bind="next">
+            {{$.Next}}
+        </div>
+    {{else}}
+        <button type="button" data-slot="carousel-next" x-bind="next" class="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border bg-background text-sm shadow-sm transition-colors hover:bg-accent disabled:pointer-events-none disabled:opacity-50" aria-label="Next slide">
+            <span aria-hidden="true">→</span>
+        </button>
+    {{end}}
+</div>

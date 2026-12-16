@@ -1,0 +1,62 @@
+{{- $mode := aprilGet $ "Mode" "single"}}
+{{- $format := aprilGet $ "Format" "MM/dd/yyyy"}}
+{{- $fromName := $.FromName}}{{if and (not $fromName) $.Name}}{{$fromName = print $.Name "[from]"}}{{end}}
+{{- $toName := $.ToName}}{{if and (not $toName) $.Name}}{{$toName = print $.Name "[to]"}}{{end -}}
+<div data-slot="date-picker" data-state="{{if $.Open}}open{{else}}closed{{end}}" x-ref="datePickerInput" x-modelable="value"
+    x-data='datePicker({{aprilJSON $.Open}}, {{aprilJSON $.Value}}, {{aprilJSON $mode}}, {{aprilJSON $format}})' x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "x-teleport") (dict "class" "relative")}}>
+    <button class="inline-flex items-center justify-start min-h-10 w-full h-fit text-left flex-wrap rounded-md border border-input bg-background px-3 py-2 text-sm font-normal hover:bg-accent" type="button"
+        x-bind="trigger" variant="outline">
+        <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <template x-if="mode != 'multiple' && mode != 'range'">
+            <span>
+                <span x-text="value == null ? 'Pick a date' : formatDate(value)"></span>
+                <input type="hidden" {{if $.Name}} name="{{$.Name}}" {{end}} :value="value" />
+            </span>
+        </template>
+        <template x-if="mode == 'multiple'">
+            <span>
+                <template x-if="!value">
+                    <span>Select date(s)</span>
+                </template>
+                <template x-if="value">
+                    <template x-for="(item, index) in value">
+                        <span>
+                            <span x-text="formatDate(item)" class="text-sm border-border mr-1"></span>
+                            <input type="hidden" {{if $.Name}} name="{{$.Name}}" {{end}}
+                                :value="(new Date(item))?.toISOString().split('T')[0]" />
+                        </span>
+                    </template>
+                </template>
+            </span>
+        </template>
+        <template x-if="mode == 'range'">
+            <span class="min-h-5">
+                <template x-if="!value?.from && !value?.to">
+                    <span>Pick a range of dates</span>
+                </template>
+                <template x-if="value?.from">
+                    <span x-text="formatDate(value.from)"></span>
+                </template>
+                <template x-if="value?.to">
+                    <span x-text="' - ' + formatDate(value.to)"></span>
+                </template>
+                <input type="hidden" {{if $fromName}} name="{{$fromName}}" {{end}}
+                    :value="value?.from ? new Date(value.from).toISOString().split('T')[0] : ''" />
+                <input type="hidden" {{if $toName}} name="{{$toName}}" {{end}}
+                    :value="value?.to ? new Date(value.to).toISOString().split('T')[0] : ''" />
+            </span>
+        </template>
+    </button>
+    {{if aprilHas $.Attrs "x-teleport"}}
+    <template x-teleport="{{aprilGet $.Attrs "x-teleport"}}">
+    {{end}}
+    <div x-bind="calendar" x-cloak class="absolute left-0 top-full z-10 mt-3 w-max max-w-full">
+        {{template "april::calendar" (dict "Attrs" (dict "x-model" "datePickerValue" "tabindex" "0" "class" "outline-none") "Required" $.Required "Mode" $mode "Selected" $.Value)}}
+    </div>
+    {{if aprilHas $.Attrs "x-teleport"}}
+    </template>
+    {{end}}
+</div>

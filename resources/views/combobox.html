@@ -1,0 +1,42 @@
+{{- $placeholder := aprilGet $ "Placeholder" "Select an option..."}}
+<div data-slot="combobox" data-state="closed"
+    x-data="combobox({{aprilJSON $.Value}}, {{aprilJSON $.Disabled}})" x-bind="root" x-modelable="value"
+    {{aprilAttrs (aprilExcept $.Attrs "x-teleport") (dict "class" "relative w-full")}}>
+    {{if $.Name}}
+    <input type="hidden" name="{{$.Name}}" x-model="value">
+    {{end}}
+    {{if $.Trigger}}
+    <div data-slot="combobox-trigger" x-bind="trigger" x-ref="trigger" {{aprilAttrs $.TriggerAttrs}}>
+        {{$.Trigger}}
+    </div>
+    {{else}}
+    <button type="button" data-slot="combobox-trigger" x-bind="trigger"
+        x-ref="trigger"
+        class="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
+        <span class="truncate" x-text="selectedLabelText || {{aprilJSON $placeholder}}"></span>
+        <span aria-hidden="true" class="ml-2 text-muted-foreground">⌄</span>
+    </button>
+    {{end}}
+    {{if aprilHas $.Attrs "x-teleport"}}
+    <template x-teleport="{{aprilGet $.Attrs "x-teleport"}}">
+    {{end}}
+    <div data-slot="combobox-content" x-bind="content" x-ref="content" x-show="open" x-trap.noscroll="open" x-transition x-cloak
+        class="absolute left-0 top-full z-50 mt-2 w-max min-w-[var(--combobox-trigger-width)] max-w-[calc(100vw-2rem)] rounded-md border bg-popover p-1 text-popover-foreground shadow-md">
+        <input data-slot="combobox-input" x-bind="input" type="text" role="combobox" autocomplete="off"
+            x-ref="input"
+            placeholder="Search..."
+            class="flex h-9 w-full rounded-sm bg-transparent px-2 py-1 text-sm outline-none placeholder:text-muted-foreground">
+        <div data-slot="combobox-list" x-bind="list" role="listbox" class="mt-1 max-h-60 overflow-y-auto">
+            {{$.Slot}}
+        </div>
+        {{if $.Empty}}
+        <div data-slot="combobox-empty" x-show="noMatches()"
+            class="px-2 py-6 text-center text-sm text-muted-foreground">
+            {{$.Empty}}
+        </div>
+        {{end}}
+    </div>
+    {{if aprilHas $.Attrs "x-teleport"}}
+    </template>
+    {{end}}
+</div>

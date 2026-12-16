@@ -1,0 +1,14 @@
+{{- $borderRadius := aprilGet $ "BorderRadius" "rounded-full"}}
+{{- $sizeClass := aprilGet (dict "sm" "h-8 w-8" "lg" "h-16 w-16" "none" "") (aprilGet $.Attrs "size") "h-10 w-10"}}
+<div data-slot="avatar" x-data="avatar()" {{aprilAttrs $.Attrs (dict "class" (list $sizeClass $borderRadius "aspect-square shrink-0 min-w-0 overflow-hidden border flex justify-center items-center"))}}>
+    {{if $.Image}}
+    <img data-slot="avatar-image" x-bind="image" {{aprilAttrs $.ImageAttrs (dict "class" (list $borderRadius "size-full object-cover"))}}
+    >
+    {{end}}
+    {{if $.Fallback}}
+    <div data-slot="avatar-fallback" x-bind="fallback" {{aprilAttrs $.FallbackAttrs (dict "class" "p-3")}}
+        >
+        {{$.Fallback}}
+    </div>
+    {{end}}
+</div>

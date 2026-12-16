@@ -1,0 +1,15 @@
+<div data-slot="alert-dialog-header" {{aprilAttrs $.Attrs (dict "class" "flex flex-col space-y-2 text-center sm:text-left")}}>
+    {{if $.Media}}
+    <div data-slot="alert-dialog-media" {{aprilAttrs $.MediaAttrs (dict "class" "mx-auto flex size-10 items-center justify-center rounded-full bg-muted sm:mx-0")}}>
+        {{$.Media}}
+    </div>
+    {{end}}
+    {{if $.Title}}
+    <h2 data-slot="alert-dialog-title" x-bind="title"
+        {{aprilAttrs $.TitleAttrs (dict "class" "text-lg font-semibold")}}>{{$.Title}}</h2>
+    {{end}}
+    {{if $.Description}}
+    <p data-slot="alert-dialog-description" x-bind="description"
+        {{aprilAttrs $.DescriptionAttrs (dict "class" "text-sm text-muted-foreground")}}>{{$.Description}}</p>
+    {{end}}
+</div>
