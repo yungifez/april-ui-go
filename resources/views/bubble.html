@@ -1,0 +1,15 @@
+{{- $variant := aprilGet $ "Variant" "default"}}
+{{- $align := aprilGet $ "Align" "start"}}
+{{- $variantClass := aprilGet (dict "secondary" "bg-secondary text-secondary-foreground" "muted" "bg-muted text-muted-foreground" "tinted" "bg-primary/10 text-foreground" "outline" "border bg-background text-foreground" "ghost" "max-w-none bg-transparent text-foreground" "destructive" "bg-destructive text-destructive-foreground") $variant "bg-primary text-primary-foreground"}}
+{{- $alignClass := "mr-auto"}}{{if eq $align "end"}}{{$alignClass = "ml-auto"}}{{end -}}
+<div data-slot="bubble" data-variant="{{$variant}}" data-align="{{$align}}"
+    {{aprilAttrs $.Attrs (dict "class" (list "flex w-fit max-w-[80%]" $alignClass "rounded-2xl px-4 py-2.5 text-sm" $variantClass))}}>
+    <div data-slot="bubble-content" class="min-w-0">
+        {{$.Slot}}
+    </div>
+    {{if $.Reactions}}
+    <div data-slot="bubble-reactions" {{aprilAttrs $.ReactionsAttrs (dict "class" "ml-2 flex shrink-0 items-center gap-1")}}>
+        {{$.Reactions}}
+    </div>
+    {{end}}
+</div>

@@ -1,0 +1,9 @@
+{{- $value := aprilGet $ "Value" 0}}
+{{- $max := aprilGet $ "Max" 100}}
+{{- $color := aprilGet $ "Color" "bg-primary" -}}
+<div data-slot="chart-bar" {{aprilAttrs $.Attrs (dict "class" "flex min-w-0 flex-1 flex-col items-center gap-2")}}>
+    <div class="flex h-full w-full items-end rounded-md bg-muted/50">
+        <div class="w-full rounded-md {{$color}} transition-[height] duration-300" style="height: {{aprilPercent $value $max}}%" title="{{$value}}"></div>
+    </div>
+    <span class="truncate text-xs text-muted-foreground">{{$.Label}}</span>
+</div>

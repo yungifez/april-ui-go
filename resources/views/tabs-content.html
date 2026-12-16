@@ -1,0 +1,2 @@
+{{- $value := or (aprilGet $.Attrs "value") $.Value}}{{$tabId := aprilID $value -}}
+<div  data-slot="tabs-content" :id="$id('april-tabs') + '-' + value + '-panel'" :aria-labelledby="$id('april-tabs') + '-' + value + '-trigger'" id="{{$tabId}}-panel" aria-labelledby="{{$tabId}}-trigger" x-data="tabsContent({{aprilJSON $value}})" role="tabpanel" x-bind="root" {{aprilAttrs $.Attrs (dict "class" "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2")}}>{{$.Slot}}</div>

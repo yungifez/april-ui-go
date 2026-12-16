@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>April UI Go POC</title>
+    <link rel="stylesheet" href="{{vendorAsset "april" "april.css"}}">
+    <script defer src="{{vendorAsset "april" "april.js"}}"></script>
+</head>
+<body class="bg-background p-8 text-foreground">
+    <main class="mx-auto grid max-w-lg gap-6">
+        <h1 class="text-2xl font-semibold">April UI Go</h1>
+        <p>Embedded html/template views with April's Alpine dialog behavior.</p>
+        <div class="flex gap-3">
+            {{template "april::button" (dict "Slot" "Save changes" "Attrs" (dict "id" "save" "data-test" "forwarded"))}}
+            {{template "april::button" (dict "Slot" "Disabled" "Variant" "outline" "Attrs" (dict "disabled" true))}}
+        </div>
+        {{template "april::button" (dict "Variant" "outline" "Slot" (render "poc.composed" .))}}
+        {{template "april::dialog" (dict
+            "Trigger" (render "poc.trigger" .)
+            "Content" (render "poc.content" .)
+            "Attrs" (dict "dismissable" true))}}
+    </main>
+</body>
+</html>
+
+{{define "poc.composed"}}<span>Composed content</span>{{end}}
+
+{{define "poc.trigger"}}{{template "april::button" (dict "Slot" "Open dialog" "Variant" "outline")}}{{end}}
+
+{{define "poc.content"}}
+{{template "april::dialog-header" (dict "Title" "Edit profile" "Description" "A dialog rendered by Laravel Go.")}}
+<label class="grid gap-2">Display name<input class="rounded-md border p-2" name="name" value="April"></label>
+{{template "april::button" (dict "Slot" "Close" "Variant" "outline" "Attrs" (dict "x-bind" "closeButton"))}}
+{{end}}

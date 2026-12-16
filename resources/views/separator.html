@@ -1,0 +1,2 @@
+{{- $orientation := aprilGet $ "Orientation" "horizontal" -}}
+<div data-orientation="{{$orientation}}" role="none" {{aprilAttrs $.Attrs (dict "data-slot" "separator" "class" (list "shrink-0 bg-border" (and (eq $orientation "horizontal") "h-[1px] w-full my-4") (and (eq $orientation "vertical") "w-[1px] h-full mx-4")))}}></div>

@@ -1,0 +1,6 @@
+<div data-sidebar="menu-skeleton" data-slot="sidebar-menu-skeleton" {{aprilAttrs $.Attrs (dict "class" "flex h-8 items-center gap-2 rounded-md px-2")}}>
+    {{if $.ShowIcon}}
+    {{template "april::skeleton" (dict "Attrs" (dict "class" "size-4 rounded-md" "data-sidebar" "menu-skeleton-icon"))}}
+    {{end}}
+    {{template "april::skeleton" (dict "Attrs" (dict "class" "h-4 flex-1" "data-sidebar" "menu-skeleton-text" "style" "max-width: 70%"))}}
+</div>

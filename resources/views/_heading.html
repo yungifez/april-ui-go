@@ -1,0 +1,8 @@
+{{- $level := aprilHeading .Level -}}
+{{- if eq $level 1}}<h1 {{.Attrs}}>{{.Content}}</h1>
+{{- else if eq $level 3}}<h3 {{.Attrs}}>{{.Content}}</h3>
+{{- else if eq $level 4}}<h4 {{.Attrs}}>{{.Content}}</h4>
+{{- else if eq $level 5}}<h5 {{.Attrs}}>{{.Content}}</h5>
+{{- else if eq $level 6}}<h6 {{.Attrs}}>{{.Content}}</h6>
+{{- else}}<h2 {{.Attrs}}>{{.Content}}</h2>
+{{- end -}}

@@ -1,0 +1,13 @@
+<div data-slot="switch" data-state="{{if $.Checked}}checked{{else}}unchecked{{end}}" x-data="switchInput({{aprilBool $.Disabled}}, {{aprilBool $.Checked}})" x-bind="root" role="switch"
+    x-modelable="value" {{aprilAttrs $.Attrs (dict "class" "flex items-center space-x-2 w-fit")}} >
+    <input type="checkbox" class="hidden" x-ref="input" x-bind="input" {{if $.Name}}
+    name="{{$.Name}}"
+    {{end}} {{if $.ID}} id="{{$.ID}}" {{end}} {{if $.Checked}}checked{{end}}>
+
+    <button data-slot="switch-thumb" x-ref="trigger" type="button" x-bind="trigger"
+        :class="{'bg-primary': value,  'bg-input' : !value, 'opacity-60' : disabled}"
+        class="inline-flex h-6 py-0.5 rounded-full w-10 accent-accent">
+        <span :class="{'translate-x-[18px] bg-background': value,  'translate-x-0.5 bg-background' : !value}"
+            class="w-5 h-5 duration-200 ease-in-out rounded-full shadow-md"></span>
+    </button>
+</div>

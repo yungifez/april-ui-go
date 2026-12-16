@@ -1,0 +1,15 @@
+{{- $content := or $.Content $.Slot}}
+<div data-slot="collapsible" data-state="closed"
+    x-data="collapsible({{aprilJSON (aprilGet $ "Open" false)}}, {{aprilJSON (aprilGet $ "Disabled" false)}})" x-bind="root" x-modelable="open"
+    {{aprilAttrs $.Attrs (dict "class" "w-full")}}>
+    {{if $.Trigger}}
+    <div data-slot="collapsible-trigger" x-bind="trigger" {{aprilAttrs $.TriggerAttrs}}>
+        {{$.Trigger}}
+    </div>
+    {{end}}
+    {{if $content}}
+    <div data-slot="collapsible-content" x-bind="content" x-cloak {{aprilAttrs $.ContentAttrs}}>
+        {{$content}}
+    </div>
+    {{end}}
+</div>

@@ -1,0 +1,11 @@
+{{- $level := aprilGet $ "Level" 2 -}}
+<div data-slot="dialog-header" {{aprilAttrs $.Attrs (dict "class" "flex flex-col space-y-1.5 text-center sm:text-left")}}>
+    {{if $.Title}}
+    {{template "april::_heading" (dict "Level" $level "Content" $.Title "Attrs" (aprilAttrs $.TitleAttrs (dict "data-slot" "dialog-title" "x-bind" "title" "class" "text-lg font-semibold leading-none tracking-tight")))}}
+    {{end}}
+    {{if $.Description}}
+    <p data-slot="dialog-description" x-bind="description" {{aprilAttrs $.DescriptionAttrs (dict "class" "text-sm text-muted-foreground")}}>
+        {{$.Description}}
+    </p>
+    {{end}}
+</div>

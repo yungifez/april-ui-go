@@ -1,0 +1,3 @@
+{{- $orientation := aprilGet $ "Orientation" "horizontal"}}
+<div data-slot="button-group-separator" role="separator"
+    {{aprilAttrs $.Attrs (dict "class" (list "z-10 bg-border" (and (ne $orientation "vertical") "h-auto w-px") (and (eq $orientation "vertical") "h-px w-auto")))}}></div>

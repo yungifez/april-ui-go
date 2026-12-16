@@ -1,0 +1,27 @@
+{{- $content := or $.Content $.Slot}}
+
+{{- $side := aprilGet $.ContentAttrs "side" "right"}}
+{{- $sideClass := aprilGet (dict "top" "inset-x-0 w-full top-0 border-b" "bottom" "inset-x-0 w-full bottom-0 border-t" "left" "inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm" "right" "inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm" "none" "") $side "" -}}
+<div data-slot="sheet" data-state="closed" x-data="dialog(false, {{aprilBool (aprilHas $.Attrs "dismissable")}})" x-modelable="open" x-bind="root" {{aprilAttrs (aprilExcept $.Attrs "x-teleport" "dismissable")}} {{if $.Group}}
+    {{aprilAttrs $.GroupAttrs}} {{end}}>
+    <div data-slot="sheet-trigger" x-bind="trigger" {{if $.Trigger}} {{aprilAttrs $.TriggerAttrs}} {{end}}>
+        {{if $.Trigger}}
+        {{$.Trigger}}
+        {{end}}
+    </div>
+
+    <template {{if aprilHas $.Attrs "x-teleport"}} x-teleport="{{aprilGet $.Attrs "x-teleport"}}"
+        {{else}} x-if="true"
+        {{end}}>
+        <div data-slot="sheet-overlay" class="fixed inset-0 z-50 bg-black/80"
+            x-bind="overlay" role="presentation">
+            {{if $content}}
+            <div data-slot="sheet-content" role="dialog" data-state="closed" x-data="sheet({{aprilJSON $side}})"
+                x-bind="root" {{aprilAttrs $.ContentAttrs (dict "class" (list "fixed z-50 gap-4 bg-background p-6 shadow-lg" $sideClass))}}
+                >
+                {{$content}}
+            </div>
+            {{end}}
+        </div>
+    </template>
+</div>

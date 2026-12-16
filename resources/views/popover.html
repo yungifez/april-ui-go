@@ -1,0 +1,5 @@
+<div data-slot="popover" data-state="closed" x-data="popover" {{aprilAttrs (aprilExcept $.Attrs "x-teleport")}}>
+<div data-slot="popover-trigger" x-bind="trigger" x-ref="trigger" class="w-fit inline-block">{{with $.Trigger}}{{.}}{{else}}{{template "april::button" (dict "Slot" "Open" "Variant" "outline")}}{{end}}</div>
+{{if aprilHas $.Attrs "x-teleport"}}<template x-teleport="{{aprilGet $.Attrs "x-teleport"}}">{{end}}
+<div data-slot="popover-content" role="dialog" x-cloak x-bind="content" {{aprilAttrs $.ContentAttrs (dict "class" "z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none")}}>{{or $.Content $.Slot}}</div>
+{{if aprilHas $.Attrs "x-teleport"}}</template>{{end}}</div>

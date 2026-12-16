@@ -1,0 +1,82 @@
+{{- $placeholder := aprilGet $ "Placeholder" "Write something..." -}}
+<div data-slot="editor" x-data="editor({{aprilJSON (aprilGet $ "Value" "")}}, {{aprilJSON (dict "placeholder" $placeholder "disabled" (aprilGet $ "Disabled" false))}})"
+    x-bind="root" x-modelable="value" {{aprilAttrs $.Attrs (dict "class" "w-full rounded-md border border-input bg-background")}}>
+    {{if $.Name}}
+        <input type="hidden" name="{{$.Name}}" x-model="value">
+    {{end}}
+
+    <div data-slot="editor-toolbar" role="toolbar" aria-label="Text formatting"
+        class="flex flex-wrap items-center gap-1 border-b border-input p-1" x-on:mousedown.prevent>
+        {{range $b := list "bold" "italic" "strike"}}{{if aprilEditorButton $ $b}}
+        {{template "april::button" (dict "Type" "button" "Variant" "ghost" "Size" "sm" "Attrs" (dict "aria-label" $b "x-on:click" (print "run('" $b "')") "x-bind:disabled" (print "!can('" $b "')") "x-bind:class" (print "{ 'bg-accent text-accent-foreground': isActive('" $b "') }")) "Slot" (render "april::editor.icon" $b))}}
+        {{end}}{{end}}
+        {{with $b := "heading"}}{{if aprilEditorButton $ $b}}
+        {{template "april::button" (dict "Type" "button" "Variant" "ghost" "Size" "sm" "Attrs" (dict "aria-label" "Heading" "x-on:click" (print "run('" $b "')") "x-bind:class" (print "{ 'bg-accent text-accent-foreground': isActive('" $b "') }")) "Slot" (render "april::editor.icon" $b))}}
+        {{end}}{{end}}
+        {{range $b := list "bulletList" "orderedList" "blockquote" "codeBlock"}}{{if aprilEditorButton $ $b}}
+        {{template "april::button" (dict "Type" "button" "Variant" "ghost" "Size" "sm" "Attrs" (dict "aria-label" $b "x-on:click" (print "run('" $b "')") "x-bind:class" (print "{ 'bg-accent text-accent-foreground': isActive('" $b "') }")) "Slot" (render "april::editor.icon" $b))}}
+        {{end}}{{end}}
+        {{with $b := "link"}}{{if aprilEditorButton $ $b}}
+        {{template "april::button" (dict "Type" "button" "Variant" "ghost" "Size" "sm" "Attrs" (dict "aria-label" "Link" "x-on:click" (print "run('" $b "')") "x-bind:class" (print "{ 'bg-accent text-accent-foreground': isActive('" $b "') }")) "Slot" (render "april::editor.icon" $b))}}
+        {{end}}{{end}}
+        {{with $b := "horizontalRule"}}{{if aprilEditorButton $ $b}}
+        {{template "april::button" (dict "Type" "button" "Variant" "ghost" "Size" "sm" "Attrs" (dict "aria-label" "Horizontal rule" "x-on:click" (print "run('" $b "')")) "Slot" (render "april::editor.icon" $b))}}
+        {{end}}{{end}}
+
+        <span class="mx-1 h-5 w-px bg-border" aria-hidden="true"></span>
+
+        {{range $b := list "undo" "redo"}}{{if aprilEditorButton $ $b}}
+        {{template "april::button" (dict "Type" "button" "Variant" "ghost" "Size" "sm" "Attrs" (dict "aria-label" $b "x-on:click" (print "run('" $b "')") "x-bind:disabled" (print "!can('" $b "')")) "Slot" (render "april::editor.icon" $b))}}
+        {{end}}{{end}}
+    </div>
+
+    <div data-slot="editor-content" role="group" aria-label="Editable content" x-ref="content" x-bind="content" data-placeholder="{{$placeholder}}"
+        class="min-h-32 w-full px-3 py-2 text-sm outline-none"></div>
+</div>
+{{- define "april::editor.icon"}}
+{{if eq . "bold"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 4h6a4 4 0 0 1 0 8H6z" />
+                            <path d="M6 12h7a4 4 0 0 1 0 8H6z" />
+                        </svg>
+{{else if eq . "italic"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M14 4h6" />
+                            <path d="M4 20h6" />
+                            <path d="m15 4-6 16" />
+                        </svg>
+{{else if eq . "strike"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M6 6h12" />
+                            <path d="M5 12h14" />
+                            <path d="M6 18h12" />
+                            <path d="m5 5 14 14" />
+                        </svg>
+{{else if eq . "heading"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M6 4v16" />
+                    <path d="M18 4v16" />
+                    <path d="M6 12h12" />
+                </svg>
+{{else if eq . "bulletList"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M9 6h11" /><path d="M9 12h11" /><path d="M9 18h11" />
+                            <path d="M4 6h.01" /><path d="M4 12h.01" /><path d="M4 18h.01" />
+                        </svg>
+{{else if eq . "orderedList"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M10 6h10" /><path d="M10 12h10" /><path d="M10 18h10" />
+                            <path d="M4 4h1v4" /><path d="M4 8h2" /><path d="M4 11h1.5a1.5 1.5 0 0 1 0 3H4l2 2H4" />
+                        </svg>
+{{else if eq . "blockquote"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17H5a2 2 0 0 1-2-2v-3a5 5 0 0 1 5-5" />
+                            <path d="M17 17h-2a2 2 0 0 1-2-2v-3a5 5 0 0 1 5-5" />
+                        </svg>
+{{else if eq . "codeBlock"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m8 9-4 3 4 3" /><path d="m16 9 4 3-4 3" /><path d="m14 5-4 14" />
+                        </svg>
+{{else if eq . "link"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+{{else if eq . "horizontalRule"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 12h16" />
+                </svg>
+{{else if eq . "undo"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h9a7 7 0 0 1 7 7v1" /></svg>
+{{else if eq . "redo"}}<svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5" /><path d="M20 9h-9a7 7 0 0 0-7 7v1" /></svg>
+{{end}}
+{{- end}}

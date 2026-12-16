@@ -1,0 +1,11 @@
+{{- $level := aprilGet $ "Level" 2 -}}
+<div data-slot="sheet-header" {{aprilAttrs $.Attrs (dict "class" "flex flex-col space-y-2 text-center sm:text-left")}}>
+    {{if $.Title}}
+    {{template "april::_heading" (dict "Level" $level "Content" $.Title "Attrs" (aprilAttrs $.TitleAttrs (dict "data-slot" "sheet-title" "x-bind" "title" "class" "text-lg font-semibold text-foreground")))}}
+    {{end}}
+    {{if $.Description}}
+    <p data-slot="sheet-description" x-bind="description" {{aprilAttrs $.DescriptionAttrs (dict "class" "text-sm text-muted-foreground")}}>
+        {{$.Description}}
+    </p>
+    {{end}}
+</div>
